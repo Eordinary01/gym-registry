@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://gym-registry-backend.vercel.app/$1"
+    }
+  ]
+}
