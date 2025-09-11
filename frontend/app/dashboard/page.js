@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useAuth } from '@/contexts/AuthContexts';
-import { memberAPI } from '@/lib/memberAPI';
-import { Users, Calendar, TrendingUp, Clock } from 'lucide-react';
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useAuth } from "@/contexts/AuthContexts";
+import { memberAPI } from "@/lib/memberAPI";
+import { Users, Calendar, TrendingUp, Clock } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -12,28 +12,30 @@ export default function DashboardPage() {
     totalMembers: 0,
     activeMembers: 0,
     expiringSoon: 0,
-    thisMonthRevenue: 0
+    thisMonthRevenue: 0,
   });
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchDashboardStats = async () => {
       try {
         setLoading(true);
         const response = await memberAPI.getGymStats();
-        
+
         if (response.success) {
           setStats({
             totalMembers: response.data.overview.totalMembers,
             activeMembers: response.data.overview.activeMembers,
             expiringSoon: response.data.overview.expiringSoon,
-            thisMonthRevenue: response.data.overview.thisMonthRevenue
+            thisMonthRevenue: response.data.overview.thisMonthRevenue,
           });
         }
       } catch (err) {
-        setError(err.response?.data?.message || 'Failed to fetch dashboard statistics');
-        console.error('Error fetching dashboard stats:', err);
+        setError(
+          err.response?.data?.message || "Failed to fetch dashboard statistics"
+        );
+        console.error("Error fetching dashboard stats:", err);
       } finally {
         setLoading(false);
       }
@@ -64,10 +66,10 @@ export default function DashboardPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">
-          Welcome back, {user?.ownerName}!
+          {`Welcome back, ${user?.ownerName}!`}
         </h1>
         <p className="mt-1 text-gray-600">
-          Here's what's happening at {user?.gymName} today.
+          {`Here's what's happening at ${user?.gymName} today.`}
         </p>
       </div>
 
@@ -237,25 +239,37 @@ export default function DashboardPage() {
         <div className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="text-md font-medium text-gray-900 mb-4">Membership Status</h4>
+              <h4 className="text-md font-medium text-gray-900 mb-4">
+                Membership Status
+              </h4>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-600">Active Members</span>
-                  <span className="text-sm font-medium text-green-600">{stats.activeMembers}</span>
+                  <span className="text-sm font-medium text-green-600">
+                    {stats.activeMembers}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-600">Expired Members</span>
-                  <span className="text-sm font-medium text-red-600">{stats.totalMembers - stats.activeMembers}</span>
+                  <span className="text-sm font-medium text-red-600">
+                    {stats.totalMembers - stats.activeMembers}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Expiring This Week</span>
-                  <span className="text-sm font-medium text-yellow-600">{stats.expiringSoon}</span>
+                  <span className="text-sm text-gray-600">
+                    Expiring This Week
+                  </span>
+                  <span className="text-sm font-medium text-yellow-600">
+                    {stats.expiringSoon}
+                  </span>
                 </div>
               </div>
             </div>
-            
+
             <div>
-              <h4 className="text-md font-medium text-gray-900 mb-4">Financial Summary</h4>
+              <h4 className="text-md font-medium text-gray-900 mb-4">
+                Financial Summary
+              </h4>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-gray-600">Monthly Revenue</span>
@@ -264,9 +278,15 @@ export default function DashboardPage() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-600">Average per Member</span>
+                  <span className="text-sm text-gray-600">
+                    Average per Member
+                  </span>
                   <span className="text-sm font-medium text-blue-600">
-                    {stats.totalMembers > 0 ? `₹${Math.round(stats.thisMonthRevenue / stats.totalMembers).toLocaleString()}` : '₹0'}
+                    {stats.totalMembers > 0
+                      ? `₹${Math.round(
+                          stats.thisMonthRevenue / stats.totalMembers
+                        ).toLocaleString()}`
+                      : "₹0"}
                   </span>
                 </div>
               </div>
