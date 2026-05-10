@@ -29,7 +29,7 @@ const limiter = rateLimit({
 // Middleware
 app.use(limiter);
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' 
+  origin: process.env.NODE_ENV === 'development' 
     ? 'https://your-frontend-domain.com' 
     : 'http://localhost:3000',
   credentials: true
